@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prairie Dog Radio — Songs That Tell a Story</title>
+  <meta name="description" content="Prairie Dog Radio: songs that tell a story. Full-length collections, ready to play.">
+  <meta name="theme-color" content="#7a1f1a">
+
+  <meta property="og:title" content="Prairie Dog Radio">
+  <meta property="og:description" content="Songs That Tell a Story — full-length collections, ready to play.">
+  <meta property="og:image" content="https://prairiedogradio.com/img/og.jpg">
+  <meta property="og:url" content="https://prairiedogradio.com/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="img/favicon-64.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Prairie Dog">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Bitter:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <picture>
+      <source media="(max-width: 700px)" srcset="img/banner-900.jpg">
+      <img src="img/banner.jpg" alt="Prairie Dog Radio — Songs That Tell a Story" width="1672" height="941">
+    </picture>
+  </header>
+
+  <main>
+    <section class="stage" id="stage" aria-label="Player">
+      <div class="screen">
+        <div id="player"></div>
+        <div class="placeholder" id="placeholder">
+          <img src="img/logo-512.png" alt="" width="160" height="160">
+          <p>Pick a collection below, or</p>
+          <button class="btn btn-big" id="playAll" type="button">▶ Play everything</button>
+        </div>
+      </div>
+
+      <div class="deck">
+        <div class="now">
+          <span class="label">Now playing</span>
+          <span class="title" id="nowTitle">Nothing yet</span>
+        </div>
+        <div class="controls">
+          <button class="btn icon" id="prevBtn" type="button" aria-label="Previous">⏮</button>
+          <button class="btn icon play" id="toggleBtn" type="button" aria-label="Play or pause">▶</button>
+          <button class="btn icon" id="nextBtn" type="button" aria-label="Next">⏭</button>
+        </div>
+        <div class="options">
+          <label class="switch"><input type="checkbox" id="autoNext" checked> <span>Keep playing</span></label>
+          <label class="switch"><input type="checkbox" id="shuffle"> <span>Shuffle</span></label>
+          <a class="yt" id="ytLink" href="https://www.youtube.com/" target="_blank" rel="noopener">Open in YouTube ↗</a>
+        </div>
+      </div>
+
+      <div class="resume" id="resume" hidden>
+        <span id="resumeText"></span>
+        <button class="btn" id="resumeBtn" type="button">Resume</button>
+        <button class="link" id="resumeDismiss" type="button" aria-label="Dismiss">✕</button>
+      </div>
+    </section>
+
+    <nav class="chips" id="chips" aria-label="Categories" hidden></nav>
+
+    <div id="library"></div>
+  </main>
+
+  <footer>
+    <img src="img/favicon-64.png" alt="" width="32" height="32">
+    <span>Prairie Dog Radio · Songs That Tell a Story</span>
+  </footer>
+
+  <script src="library.js"></script>
+  <script src="app.js"></script>
+  <script src="https://www.youtube.com/iframe_api" async></script>
+</body>
+</html>
