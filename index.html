@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Bitter:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="palette.css?v=2">
+  <link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
 
@@ -32,8 +32,8 @@
     </a>
     <nav aria-label="Main">
       <a href="#listen">Listen</a>
-      <a href="#maine">Stories</a>
       <a href="#work">For organizations</a>
+      <a href="#how">How we do it</a>
       <a href="#about">About</a>
     </nav>
   </header>
@@ -52,33 +52,6 @@
 </div>
 
 <main>
-  <section class="maine" id="maine">
-    <div class="wrap">
-      <div class="intro">
-        <h2>Echoes from Maine</h2>
-        <p>One poem and seven songs about one state, from a Wabanaki camp on the turning tide to a nurse leaving for the morning shift. Each began with the history.</p>
-      </div>
-
-      <div class="feature">
-        <img id="songImg" src="img/firstlight.jpg" alt="Artwork for First Light on This Land">
-        <div class="tale" aria-live="polite">
-          <h3 id="songTitle">First Light on This Land</h3>
-          <p id="songText">Four Maine mornings, thousands of years apart, and the same sun coming up over the same mountain. A Wabanaki family, a fisherman's wife, a quarryman, and a woman reaching for her keys before a hospital shift.</p>
-        </div>
-      </div>
-
-      <div class="songs" id="songs" role="group" aria-label="Choose a song to read about"></div>
-
-      <div class="after">
-        <div class="actions">
-          <button class="btn" type="button" id="playMaine">Play the collection</button>
-          <a class="btn outline" href="https://www.youtube.com/watch?v=MtrMDky9AOk" target="_blank" rel="noopener">Watch on YouTube</a>
-        </div>
-        <p>Researched mostly from the National Park Service, the Maine Encyclopedia, the Abbe Museum, Baxter State Park and the Maine Maritime Museum.</p>
-      </div>
-    </div>
-  </section>
-
   <section class="listen" id="listen">
     <div class="wrap">
       <div class="row">
@@ -114,6 +87,33 @@
     </div>
   </section>
 
+  <section class="maine" id="how">
+    <div class="wrap">
+      <div class="intro">
+        <h2>How we do it: Echoes from Maine</h2>
+        <p>We started with one state and the people who lived its history. Here is how that became half an hour of music.</p>
+      </div>
+
+      <ol class="steps">
+        <li><h3>Find the story</h3><p>A fire that emptied a town, a man who bought a mountain to give it away, a shipyard on the Kennebec. We looked for the moments people still talk about.</p></li>
+        <li><h3>Do the research</h3><p>We worked mostly from the National Park Service, the Maine Encyclopedia, the Abbe Museum, Baxter State Park and the Maine Maritime Museum.</p></li>
+        <li><h3>Write the songs</h3><p>One poem and seven songs, each in a style that suits its story, from a quiet sunrise ballad to a log drivers&rsquo; stomp.</p></li>
+        <li><h3>Get it ready to share</h3><p>A 30-minute collection video with chapters, a video for each song, original artwork, and posts for social media.</p></li>
+      </ol>
+
+      <h3 class="hear">Hear what came out of it</h3>
+      <div class="songs" id="songs"></div>
+
+      <div class="after">
+        <p>Is there a story like this in your town, family or organization?</p>
+        <div class="actions">
+          <button class="btn" type="button" id="tell2">Tell us about your story</button>
+          <button class="btn outline" type="button" id="playMaine">Play the whole collection</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="about" id="about">
     <div class="wrap cols">
       <img src="img/barker.jpg" alt="Barker, the Prairie Dog Radio prairie dog, at the microphone">
@@ -138,7 +138,7 @@
   </div>
 </footer>
 
-<!-- Player: same element ids as the live site, so the existing app.js runs unchanged -->
+<!-- Player: app.js depends on these element ids -->
 <aside class="stage" id="stage" aria-label="Player">
   <div class="screen">
     <div id="player"></div>
@@ -165,9 +165,9 @@
 </aside>
 
 
-<script src="library.js"></script>
-<script src="app.js"></script>
-<script src="home.js"></script>
+<script src="library.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="home.js?v=2"></script>
 <script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>

@@ -1,27 +1,28 @@
 {
   const $ = id => document.getElementById(id);
 
-  // Featured Maine songs: text is condensed from the Echoes from Maine playlist copy
+  // Maine songs in the "How we do it" section. Clicking a picture plays that song.
   const songs = [
-    { img: "firstlight", title: "First Light on This Land", text: $("songText").textContent },
-    { img: "ships", title: "City of Ships", text: "Bath is a town of about eight thousand people that has built roughly five thousand ships. By the 1850s, twenty-two yards lined the bank of the Kennebec, and Bath was one of the busiest seaports in the country." },
-    { img: "wild", title: "Forever Wild", text: "Percival Baxter wanted Katahdin to belong to the people of Maine. When the legislature wouldn't make it a park, he bought the land himself and gave it away, on one condition: that it stay forever wild." },
-    { img: "burned", title: "The Island Burned in October", text: "October 1947. Fire cut the roads out of Bar Harbor, so the fishing boats came. They crossed through the smoke and took about four hundred people off the island by sea." }
+    { img: "firstlight", youtube: "O5fSo5rc9Ik", title: "First Light on This Land", text: "Four mornings on the Maine coast, centuries apart, and the same sun coming up." },
+    { img: "ships", youtube: "E6BgUKaU_cE", title: "City of Ships", text: "Bath has fewer than 9,000 people and has launched roughly 5,000 ships." },
+    { img: "wild", youtube: "nfKBQokaqwU", title: "Forever Wild", text: "Percival Baxter bought Katahdin so he could give it to the people of Maine." },
+    { img: "burned", youtube: "IQznUPGZRQs", title: "The Island Burned", text: "In 1947, fire cut off Bar Harbor, and the fishing boats came for the people." }
   ];
-  const buttons = songs.map((s, i) => {
+  const playSong = window.PDR_SERIES(songs, "MtrMDky9AOk");
+  songs.forEach((s, i) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.textContent = s.title;
-    b.setAttribute("aria-pressed", i === 0);
-    b.onclick = () => {
-      $("songImg").src = `img/${s.img}.jpg`;
-      $("songImg").alt = `Artwork for ${s.title}`;
-      $("songTitle").textContent = s.title;
-      $("songText").textContent = s.text;
-      buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
-    };
+    b.className = "song";
+    b.dataset.id = s.youtube;
+    b.setAttribute("aria-label", "Play " + s.title);
+    b.innerHTML = `<span class="thumb"><img src="img/${s.img}.jpg" alt="" loading="lazy" width="1672" height="942"><span class="badge"><span>▶</span></span></span><b>${s.title}</b><span class="line">${s.text}</span>`;
+    b.onclick = () => playSong(i);
     $("songs").append(b);
-    return b;
+  });
+  let now = null;
+  document.addEventListener("pdr:now", e => {
+    now = e.detail;
+    document.querySelectorAll(".song").forEach(b => b.classList.toggle("playing", !!now && b.dataset.id === now.id));
   });
 
   $("playMaine").onclick = () => document.querySelector('.card[data-id="MtrMDky9AOk"]').click();
@@ -32,7 +33,7 @@
     $("stage").classList.remove("active");
   };
   $("toggleBtn").addEventListener("click", () => {
-    if (document.querySelector(".card.playing") && $("toggleBtn").textContent === "▶") $("stage").classList.add("active");
+    if (now && $("toggleBtn").textContent === "▶") $("stage").classList.add("active");
   });
 
   // The contact address is scrambled here and only put together when someone clicks, to keep it from spam crawlers
@@ -44,7 +45,7 @@
     document.querySelector(".write").replaceChildren("Write to ", a);
   };
   $("showMail").onclick = reveal;
-  $("tell").onclick = () => {
+  $("tell").onclick = $("tell2").onclick = () => {
     reveal();
     location.href = "mail" + "to:" + address() + "?subject=" + encodeURIComponent("A story for Prairie Dog Radio");
   };

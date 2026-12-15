@@ -131,6 +131,7 @@
     stage.classList.toggle("active", !!item);
     if (item) document.title = item.title + " · Prairie Dog Radio";
     markPlaying();
+    document.dispatchEvent(new CustomEvent("pdr:now", { detail: item }));
   }
 
   function play(item, start, scroll) {
@@ -147,6 +148,12 @@
   function nextItem() {
     var q = queue();
     if (!q.length) return null;
+    // A single song from a series leads to the next song, then on to the collection after its own.
+    if (current && current.series) {
+      var s = current.series, n = s.indexOf(current) + 1;
+      if (n < s.length) return s[n];
+      return q[(q.findIndex(function (x) { return x.id === current.from; }) + 1) % q.length];
+    }
     if (shuffle.checked && q.length > 1) {
       var pick;
       do { pick = q[Math.floor(Math.random() * q.length)]; } while (current && pick.id === current.id);
@@ -243,6 +250,14 @@
     $("resumeBtn").addEventListener("click", function () { play(lastItem, last.t); });
     $("resumeDismiss").addEventListener("click", function () { resumeBox.hidden = true; store.set("last", null); });
   }
+
+  // ---------- Single songs, used by home.js ----------
+  // PDR_SERIES([{title, youtube}, ...], collectionLink) returns a function that plays song number i.
+  window.PDR_SERIES = function (songs, collection) {
+    var list = songs.map(function (x) { return { title: x.title, note: "", id: videoId(x.youtube), from: videoId(collection) }; });
+    list.forEach(function (x) { x.series = list; });
+    return function (i) { play(list[i], 0); };
+  };
 
   // ---------- Go ----------
   renderChips();
