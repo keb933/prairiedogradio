@@ -82,7 +82,7 @@ header nav a:hover { background: var(--deep); }
 .card.playing .badge::after { content: "♪"; }
 
 /* Work */
-.work { background: var(--sun); }
+.work { background: #fff8e1; border-top: 6px solid var(--sun); } /* pale tint of the palette yellow, easier to read on */
 .cols { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px clamp(40px, 7vw, 100px); }
 .cols > div > h2 + p { margin: 20px 0 28px; }
 .package h3 { font-size: 23px; margin-bottom: 10px; }
