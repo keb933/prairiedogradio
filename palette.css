@@ -1,0 +1,23 @@
+/* Shared Prairie Dog Radio palette. Link this file first on any site.
+   Values are sampled from the palette image, so they are screen approximations of the Pantone TPG chips. */
+:root {
+  --pdr-hot-coral: #ed5e5a;     /* 17-1656 */
+  --pdr-spicy-orange: #dd503e;  /* 18-1445 */
+  --pdr-high-risk-red: #cb333b; /* 18-1763 */
+  --pdr-aquarius: #3fadd3;      /* 16-4530 */
+  --pdr-blue-jewel: #0285b4;    /* 18-4535 */
+  --pdr-seaport: #266283;       /* 19-4342 */
+  --pdr-lime-punch: #bdd441;    /* 13-0550 */
+  --pdr-lime-green: #a0c03d;    /* 14-0452 */
+  --pdr-peridot: #7c924b;       /* 17-0336 */
+  --pdr-aspen-gold: #fcd45b;    /* 13-0850 */
+  --pdr-dandelion: #ffd21b;     /* 13-0758 */
+  --pdr-golden-yellow: #cd932c; /* 15-0953 */
+  --pdr-opera-mauve: #ca82b4;   /* 16-3116 */
+  --pdr-meadow-mauve: #a55d91;  /* 18-3230 */
+  --pdr-gloxinia: #684262;      /* 19-3022 */
+  /* Neutrals for reading */
+  --pdr-white: #ffffff;
+  --pdr-ink: #231d22;
+  --pdr-gray: #5d555c;
+}
