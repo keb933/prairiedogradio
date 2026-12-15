@@ -22,7 +22,7 @@ window.PDR_LIBRARY = [
     name: "Collections",
     blurb: "Full-length story collections, start to finish.",
     items: [
-      { title: "Echoes from Maine Collection",       youtube: "https://youtu.be/MtrMDky9AOk", note: "A poem and eight songs about one state" },
+      { title: "Echoes from Maine Collection",       youtube: "https://youtu.be/MtrMDky9AOk", note: "A poem and seven songs about one state" },
       { title: "The Archer and the Fan Collection",  youtube: "https://youtu.be/koGTtsXt5q0", note: "Japanese-inspired instrumentals, after The Tale of the Heike" },
       { title: "First Flight",                       youtube: "https://youtu.be/6HuEGjBTW58", note: "Japanese-inspired instrumentals" },
       { title: "Christmas Unscheduled Collection",   youtube: "https://youtu.be/9yuF_Lt4l4c", note: "Songs for the season" },
