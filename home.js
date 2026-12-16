@@ -35,18 +35,4 @@
   $("toggleBtn").addEventListener("click", () => {
     if (now && $("toggleBtn").textContent === "▶") $("stage").classList.add("active");
   });
-
-  // The contact address is scrambled here and only put together when someone clicks, to keep it from spam crawlers
-  const address = () => [116,118,106,53,122,114,118,118,105,108,116,118,129,112,111,121,71,108,114,104,115,105,114].map(n => String.fromCharCode(n - 7)).reverse().join("");
-  const reveal = () => {
-    const a = document.createElement("a");
-    a.href = "mail" + "to:" + address();
-    a.textContent = address();
-    document.querySelector(".write").replaceChildren("Write to ", a);
-  };
-  $("showMail").onclick = reveal;
-  $("tell").onclick = $("tell2").onclick = () => {
-    reveal();
-    location.href = "mail" + "to:" + address() + "?subject=" + encodeURIComponent("A story for Prairie Dog Radio");
-  };
 }
